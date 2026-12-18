@@ -294,11 +294,13 @@ function render(c, ctx) {
   /* the sheets: QR to show someone across a table, and how to install where
      the browser will not offer to itself */
   const sheets = `
-<dialog class="sheet" id="qr" aria-label="QR code for this card">
+<dialog class="sheet sheet--full" id="qr" aria-label="QR code for this card">
   <div class="sheet-in sheet-qr">
+    <img class="qr-logo" src="art/logo-160.webp" alt="${esc(id.business)}" width="96" height="96">
+    <p class="qr-biz">${esc(id.business)}</p>
+    <p class="qr-line">${esc(c.qr && c.qr.line || 'Scan to save my contact')}</p>
     ${qrSvg(ctx.url + '?s=share', { cls: 'qr' })}
-    <p class="sheet-t">${esc(id.business)}</p>
-    <p class="sheet-s">Point a phone camera here to open this card.</p>
+    <p class="qr-addr">${esc(ctx.url.replace(/^https?:\/\//, '').replace(/\/$/, ''))}</p>
     <form method="dialog"><button class="btn btn--ghost">Done</button></form>
   </div>
 </dialog>
