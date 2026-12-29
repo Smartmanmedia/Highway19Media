@@ -123,6 +123,8 @@ collect(rd('build/v2/web-design-body.html'));
 /* and the Highway Biz page, which names the two card photographs it sells
    with - a page whose examples 404 is a page arguing against itself */
 collect(rd('build/v2/highway-biz.html'));
+/* and the landing-page offer, which borrows a street photo and a portrait */
+collect(rd('build/v2/landing-page.html'));
 /* the share card is named only in absolute og:image URLs, which the walk above
    cannot see - and a card that 404s is the blank rectangle it was drawn to
    replace. */
@@ -259,6 +261,21 @@ const bizOut = minifyHtml(rd('build/v2/highway-biz.html')
   .replace(/\.\.\/\.\.\/assets\//g, '/assets/')
   .replace(/\{\{ROOT\}\}/g, '/'));
 wr('highway-biz/index.html', bizOut);
+
+/* 4a-iii. YOUR BUSINESS LANDING PAGE. The New Year offer for local
+ *         businesses: their own page on our domain, $699 for 5 years.
+ *         Built exactly like /highway-biz/ above, so it shares the header,
+ *         footer, contact card and the .hb look. */
+const lpOut = minifyHtml(rd('build/v2/landing-page.html')
+  .replace('<!--HEADER-->', () => HEADER_FOR('/', '/contact/')
+    .replace('class="skip" href="#top"', 'class="skip" href="#lp-main"'))
+  .replace('<!--FOOTER-->', () => FOOTER_FOR('/contact/'))
+  .replace('<!--FORM-CARD-->', () => rd('build/v2/form-card.html'))
+  .replace(/(?:href|src)="((?:section-fonts|form-card|section-09|header|consent)\.css|(?:form|header|consent)\.js)"/g,
+           (m, f) => m.replace('"' + f + '"', '"' + codeHref(f) + '"'))
+  .replace(/\.\.\/\.\.\/assets\//g, '/assets/')
+  .replace(/\{\{ROOT\}\}/g, '/'));
+wr('landing-page/index.html', lpOut);
 
 wr('404.html', soonOut.replace(/<link rel="canonical"[^>]*>/i, ''));
 
@@ -864,6 +881,11 @@ wr('_redirects',
 ` + CARD.redirects(CARDS) + `/questions /faq/ 301
 /questions/ /faq/ 301
 /highway-biz /highway-biz/ 301
+/landing-page /landing-page/ 301
+/landing-pages /landing-page/ 301
+/landing-pages/ /landing-page/ 301
+/newyear /landing-page/ 301
+/newyear/ /landing-page/ 301
 /highwaybiz /highway-biz/ 301
 /highwaybiz/ /highway-biz/ 301
 /biz /highway-biz/ 301
@@ -919,6 +941,7 @@ if (!STAGING) wr('sitemap.xml',
   <url><loc>${SITE}/contact/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>${SITE}/faq/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>${SITE}/highway-biz/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>${SITE}/landing-page/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
 ${LEGAL.map(L => `  <url><loc>${SITE}/${L.slug}/</loc><changefreq>yearly</changefreq><priority>0.2</priority></url>`).join('\n')}
 ${SERVICE_PAGES.map(d => `  <url><loc>${SITE}/${d}/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>`).join('\n')}
 ${SERVICES.map(S => `  <url><loc>${SITE}/${S.slug}/</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>`).join('\n')}
