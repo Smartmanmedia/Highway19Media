@@ -37,257 +37,357 @@
 ]}
 </script>
 <style>
-/* YOUR BUSINESS LANDING PAGE - the New Year offer. Built exactly like
-   /highway-biz/: the site's own header, footer and contact card, the same
-   .hb type, bands, buttons and rise-in, so it reads as one site. */
+/* YOUR BUSINESS LANDING PAGE - the New Year offer. Built like /highway-biz/
+   (site header, footer, contact card, Be Vietnam Pro), but every section is
+   its own colour and carries its own picture, so no band is a wall of text. */
 body{ margin:0; background:#00287d }
-.hb{
-  --font-sign:"Be Vietnam Pro","Helvetica Neue",Helvetica,Arial,system-ui,sans-serif;
-  --ink:#fff; --dim:rgba(255,255,255,.76); --rule:rgba(255,255,255,.18);
-  --gold:#ffc72c; --green:#00b14f;
-  color:var(--ink); font-family:var(--font-sign); font-weight:450;
-  font-size:clamp(16px,1.05vw,17.5px); line-height:1.62;
-}
-.hb *,.hb *::before,.hb *::after{ box-sizing:border-box }
-.hb img{ max-width:100%; display:block }
-.hb section{ padding:clamp(52px,7vw,104px) clamp(16px,4vw,40px) }
-.hb .in{ width:min(100%,1120px); margin:0 auto }
-.hb h2{ font-size:clamp(28px,3.4vw,46px); line-height:1.1; font-weight:800;
-  letter-spacing:-.02em; margin:0 0 .5em; max-width:22ch }
-.hb h3{ font-size:clamp(18px,1.5vw,21px); line-height:1.3; font-weight:700; margin:0 0 .35em }
-.hb p{ margin:0 0 1em } .hb p:last-child{ margin-bottom:0 }
-.hb .eyebrow{ font-size:13px; font-weight:800; letter-spacing:.16em; text-transform:uppercase;
-  color:var(--gold); margin:0 0 .9em }
-.hb-lead{ font-size:clamp(17px,1.35vw,21px); max-width:52ch; color:var(--dim) }
-.hb-lead b{ color:#fff }
+.lp{ --navy:#00287d; --deep:#001a52; --night:#00123a; --gold:#ffc72c; --red:#ea2127;
+  --green:#00b14f; --sky:#4285f4; --paper:#f3f7ff; --ink:#0b1b3f;
+  --dim:rgba(255,255,255,.78); --rule:rgba(255,255,255,.18);
+  color:#fff; font-family:"Be Vietnam Pro","Helvetica Neue",Helvetica,Arial,system-ui,sans-serif;
+  font-weight:450; font-size:clamp(16px,1.05vw,17.5px); line-height:1.6; overflow-x:clip }
+.lp *,.lp *::before,.lp *::after{ box-sizing:border-box }
+.lp img{ max-width:100%; display:block }
+.lp section{ position:relative; padding:clamp(60px,8vw,120px) clamp(16px,4vw,40px) }
+.lp .in{ position:relative; width:min(100%,1180px); margin:0 auto }
+.lp h2{ font-size:clamp(30px,3.8vw,52px); line-height:1.06; font-weight:800; letter-spacing:-.025em; margin:0 0 .45em; max-width:20ch }
+.lp h3{ font-size:clamp(18px,1.5vw,21px); line-height:1.3; font-weight:700; margin:0 0 .35em }
+.lp p{ margin:0 0 1em } .lp p:last-child{ margin-bottom:0 }
+.tag{ display:inline-block; font-size:13px; font-weight:800; letter-spacing:.14em; text-transform:uppercase; margin:0 0 1em; padding:6px 12px; border-radius:6px }
+.lead{ font-size:clamp(17px,1.4vw,21px); max-width:50ch }
+.btn{ display:inline-flex; align-items:center; justify-content:center; min-height:56px; padding:0 30px; border-radius:8px;
+  text-decoration:none; font-weight:800; font-size:16.5px; transition:transform .2s, box-shadow .2s }
+.btn:hover{ transform:translateY(-2px) }
+.btn-go{ background:var(--gold); color:#111; box-shadow:0 10px 26px rgba(255,199,44,.35) }
+.btn-ghost{ color:#fff; box-shadow:inset 0 0 0 2px rgba(255,255,255,.55) }
+.btn-navy{ background:var(--navy); color:#fff }
+.cta{ display:flex; flex-wrap:wrap; gap:12px }
+.two{ display:grid; gap:clamp(30px,5vw,72px); align-items:center; grid-template-columns:repeat(2,minmax(0,1fr)) }
+@media (max-width:900px){ .two{ grid-template-columns:1fr } }
 
-/* the hero: our own Highway 19 street, under the header's sky */
-.lp-hero{ position:relative; overflow:hidden; padding-top:clamp(48px,7vw,110px)!important;
-  padding-bottom:clamp(56px,7vw,110px)!important;
-  background:#00287d url(../../assets/v2/banner/road-wide.webp) 70% 35%/cover no-repeat }
-.lp-hero::before{ content:""; position:absolute; inset:0;
-  background:linear-gradient(90deg,rgba(0,40,125,.94) 0%,rgba(0,40,125,.82) 45%,rgba(0,40,125,.25) 100%),
-             linear-gradient(0deg,rgba(0,26,82,.7),rgba(0,26,82,0) 40%) }
-.lp-hero .in{ position:relative }
-.lp-hero .in > *{ max-width:620px }
-.lp-hero h1{ font-size:clamp(36px,5.6vw,70px); line-height:1.03; font-weight:800;
-  letter-spacing:-.028em; margin:0 0 .4em }
-.lp-deal{ display:inline-flex; align-items:center; gap:10px; margin:0 0 1.4em; padding:8px 16px;
-  border-radius:999px; background:var(--gold); color:#111; font-weight:800; font-size:14.5px }
-.lp-deal i{ font-style:normal; font-weight:600 }
-.hb-price{ display:flex; flex-wrap:wrap; align-items:baseline; gap:.3em 1em;
-  margin:clamp(24px,3vw,36px) 0 clamp(20px,2.4vw,28px) }
-.hb-price s{ font-size:clamp(24px,2.6vw,32px); font-weight:700; color:rgba(255,255,255,.6);
-  text-decoration-thickness:3px; text-decoration-color:#ea2127 }
-.hb-price b{ font-size:clamp(48px,6vw,76px); font-weight:800; letter-spacing:-.03em;
-  line-height:1; color:var(--gold) }
-.hb-price span{ font-size:clamp(15px,1.1vw,17px); color:var(--dim); flex-basis:100% }
-.hb-cta{ display:flex; flex-wrap:wrap; gap:12px }
-.hb-btn{ display:inline-flex; align-items:center; justify-content:center; gap:.5em;
-  min-height:54px; padding:0 28px; border-radius:8px; text-decoration:none;
-  font-weight:800; font-size:16px; letter-spacing:.01em; line-height:1.25 }
-.hb-btn--go{ background:var(--gold); color:#111 }
-.hb-btn--ghost{ background:transparent; color:#fff; box-shadow:inset 0 0 0 2px rgba(255,255,255,.5) }
-.lp-gift{ margin-top:22px; font-size:15px; color:var(--dim) }
-.lp-gift a{ color:#fff; font-weight:700 }
+/* 1. HERO - our street, a New Year sky, fireworks over it */
+.hero{ background:#00287d url(../../assets/v2/banner/road-wide.webp) 70% 40%/cover no-repeat; min-height:min(94vh,860px); display:flex; align-items:center; overflow:hidden }
+.hero::before{ content:""; position:absolute; inset:0; background:
+  linear-gradient(90deg,rgba(0,22,70,.96) 0%,rgba(0,30,95,.86) 42%,rgba(0,30,95,.35) 100%),
+  linear-gradient(0deg,rgba(0,18,58,.9),rgba(0,18,58,0) 45%) }
+.hero canvas{ position:absolute; inset:0; width:100%; height:100%; pointer-events:none }
+.hero .yr{ position:absolute; right:-1vw; bottom:-4vw; font-size:clamp(140px,26vw,400px); font-weight:900; line-height:.8; letter-spacing:-.05em;
+  color:transparent; -webkit-text-stroke:2px rgba(255,199,44,.38); pointer-events:none; user-select:none }
+.hero .in > *{ max-width:640px }
+.badge{ display:inline-flex; align-items:center; gap:10px; padding:9px 18px; border-radius:999px; background:var(--gold); color:#111; font-weight:800; font-size:15px; margin-bottom:1.3em; box-shadow:0 0 0 6px rgba(255,199,44,.2) }
+.badge i{ font-style:normal; font-weight:600 }
+.hero h1{ font-size:clamp(40px,6vw,78px); line-height:1.02; font-weight:800; letter-spacing:-.03em; margin:0 0 .35em }
+.hero h1 em{ font-style:normal; color:var(--gold) }
+.hero .lead{ color:var(--dim) }
+.price{ display:flex; flex-wrap:wrap; align-items:baseline; gap:.2em .9em; margin:30px 0 24px }
+.price s{ font-size:clamp(24px,2.6vw,34px); font-weight:700; color:rgba(255,255,255,.6); text-decoration-thickness:3px; text-decoration-color:var(--red) }
+.price b{ font-size:clamp(54px,6.6vw,84px); font-weight:800; letter-spacing:-.03em; line-height:1; color:var(--gold) }
+.price span{ flex-basis:100%; color:var(--dim) }
+.gift{ margin-top:22px; color:var(--dim); font-size:15.5px }
+.gift a{ color:#fff; font-weight:700 }
 
-.hb-dark{ background:#001a52 }
-.hb-darker{ background:#00123a }
+/* 2. STORY - light band; the phone search shows the problem */
+.light{ background:var(--paper); color:var(--ink) }
+.light .tag{ background:rgba(0,40,125,.08); color:var(--navy) }
+.light .lead{ color:#34456b }
+.phone{ position:relative; width:min(100%,330px); margin:0 auto; aspect-ratio:9/18.5; border-radius:44px; background:#0e1116; padding:12px;
+  box-shadow:0 40px 80px rgba(0,30,90,.28), inset 0 0 0 2px #4b525e }
+.phone .scr{ height:100%; border-radius:33px; background:#fff; overflow:hidden; padding:46px 14px 14px; position:relative }
+.phone .scr::before{ content:""; position:absolute; top:12px; left:50%; width:84px; height:22px; margin-left:-42px; border-radius:12px; background:#0e1116 }
+.q{ display:flex; align-items:center; gap:8px; border:1px solid #dfe3ea; border-radius:999px; padding:10px 14px; font-size:14px; color:#222; box-shadow:0 2px 8px rgba(0,0,0,.06) }
+.q::before{ content:""; width:12px; height:12px; border:2px solid #4285f4; border-radius:50%; flex:none }
+.q span::after{ content:"|"; animation:blink 1s steps(1) infinite; color:#4285f4; margin-left:1px }
+@keyframes blink{ 50%{ opacity:0 } }
+.res{ margin-top:14px; border-radius:14px; padding:12px; border:1px solid #e6e9ef; font-size:13px; color:#333; transition:.4s }
+.res b{ display:block; font-size:15px; color:#1a0dab }
+.res .st{ color:#e8a400; letter-spacing:1px }
+.res .bt{ display:flex; gap:6px; margin-top:8px }
+.res .bt i{ font-style:normal; font-size:12px; font-weight:700; padding:6px 10px; border-radius:999px; background:#e8f0fe; color:#1a73e8 }
+.res.top{ border-color:#1a73e8; box-shadow:0 10px 24px rgba(26,115,232,.18) }
+.res.you{ opacity:.55; filter:grayscale(1) }
+.res.you b{ color:#555 }
+.res.you .no{ display:inline-block; margin-top:6px; font-size:12px; color:#c5221f; font-weight:700 }
+.arrow{ margin:18px auto 0; max-width:300px; text-align:center; color:var(--red); font-weight:800; font-size:15.5px; line-height:1.35 }
+.arrow svg{ display:block; width:70px; margin-left:-10px }
+.arrow svg{ display:none }
 
-/* the story band: a real local owner, and the plain truth */
-.lp-split{ display:grid; gap:clamp(28px,4vw,64px); align-items:center;
-  grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr)) }
-.lp-split img{ width:100%; aspect-ratio:4/3; object-fit:cover; border-radius:14px;
-  box-shadow:0 26px 60px rgba(0,8,34,.5) }
-.lp-big{ font-size:clamp(19px,1.6vw,24px); line-height:1.45; color:#fff; max-width:34ch }
+/* 3. ONE LINK - gold band with a hub */
+.gold{ background:var(--gold); color:var(--ink) }
+.gold .tag{ background:var(--navy); color:#fff }
+.hub{ position:relative; width:min(100%,560px); aspect-ratio:1; margin:0 auto }
+.hub svg.lines{ position:absolute; inset:0; width:100%; height:100% }
+.hub svg.lines line{ stroke:var(--navy); stroke-width:2.5; stroke-dasharray:6 8; animation:dash 1.2s linear infinite }
+@keyframes dash{ to{ stroke-dashoffset:-28 } }
+.core{ position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); width:44%; aspect-ratio:1; border-radius:50%; background:var(--navy); color:#fff;
+  display:grid; place-items:center; text-align:center; padding:10px; box-shadow:0 0 0 12px rgba(0,40,125,.14), 0 24px 50px rgba(0,40,125,.35) }
+.core b{ display:block; font-size:clamp(15px,1.6vw,19px) } .core span{ font-size:clamp(11px,1.1vw,13px); color:var(--gold); word-break:break-all }
+.node{ position:absolute; width:22%; aspect-ratio:1; border-radius:50%; background:#fff; display:grid; place-items:center; text-align:center;
+  font-weight:800; font-size:clamp(11px,1.15vw,14px); color:var(--navy); box-shadow:0 12px 26px rgba(0,40,125,.2); transform:translate(-50%,-50%); animation:bob 4s ease-in-out infinite }
+.node i{ display:block; width:38%; aspect-ratio:1; margin:0 auto 4px; border-radius:10px; font-style:normal; color:#fff; display:grid; place-items:center; font-size:clamp(12px,1.4vw,18px); font-weight:900 }
+@keyframes bob{ 50%{ transform:translate(-50%,-56%) } }
+.perks{ display:grid; gap:14px; grid-template-columns:repeat(2,minmax(0,1fr)); margin-top:28px }
+.perk{ background:#fff; border-radius:12px; padding:18px; box-shadow:0 10px 24px rgba(120,80,0,.14) }
+.perk p{ color:#3a4566; font-size:15px; margin:0 }
+@media (max-width:600px){ .perks{ grid-template-columns:1fr } }
 
-.hb-grid{ display:grid; gap:clamp(18px,2.4vw,30px); margin-top:clamp(24px,3vw,36px);
-  grid-template-columns:repeat(4,minmax(0,1fr)) }
-@media (max-width:1000px){ .hb-grid{ grid-template-columns:repeat(2,minmax(0,1fr)) } }
-@media (max-width:600px){ .hb-grid{ grid-template-columns:1fr } }
-.hb-card{ position:relative; overflow:hidden; border:1px solid var(--rule); border-radius:10px;
-  padding:clamp(20px,2.2vw,28px);
-  background:linear-gradient(160deg,rgba(255,255,255,.085),rgba(255,255,255,.035));
-  transition:transform .25s ease, border-color .25s ease, box-shadow .25s ease }
-.hb-card::before{ content:""; position:absolute; left:0; top:0; right:0; height:3px;
-  background:#ffc72c; transform:scaleX(.18); transform-origin:left; transition:transform .35s ease }
-.hb-card:hover{ transform:translateY(-4px); border-color:rgba(255,199,44,.55); box-shadow:0 18px 40px rgba(0,8,34,.45) }
-.hb-card:hover::before{ transform:scaleX(1) }
-.hb-card p{ color:var(--dim); font-size:15.5px }
-.hb-card h3{ display:flex; align-items:center; gap:12px; margin-bottom:12px }
-.hb-card h3::before{ flex:none; width:32px; height:32px; border-radius:50%;
-  background:#ffc72c; color:#00174a; content:"\2713"; font-size:19px; font-weight:900; line-height:32px; text-align:center;
-  box-shadow:0 0 0 5px rgba(255,199,44,.16) }
+/* 4. EXAMPLES - real pages we built, in browser frames */
+.dark{ background:linear-gradient(180deg,#001a52,#00123a) }
+.dark .tag{ background:rgba(255,199,44,.15); color:var(--gold) }
+.gal{ display:grid; gap:clamp(18px,2.4vw,28px); grid-template-columns:repeat(4,minmax(0,1fr)); margin-top:clamp(26px,3vw,40px) }
+@media (max-width:1000px){ .gal{ grid-template-columns:repeat(2,minmax(0,1fr)) } }
+@media (max-width:560px){ .gal{ grid-template-columns:1fr } }
+.win{ background:#fff; border-radius:12px; overflow:hidden; box-shadow:0 26px 60px rgba(0,0,0,.45); transition:transform .3s; text-decoration:none; color:var(--ink); display:block }
+.win:hover{ transform:translateY(-6px) rotate(-.6deg) }
+.win .bar{ display:flex; gap:6px; padding:10px 12px; background:#eef1f6 }
+.win .bar i{ width:10px; height:10px; border-radius:50% } .win .bar i:nth-child(1){ background:#ff5f57 } .win .bar i:nth-child(2){ background:#febc2e } .win .bar i:nth-child(3){ background:#28c840 }
+.win img{ width:100%; height:auto; aspect-ratio:16/10; object-fit:cover; object-position:top }
+.win figcaption{ padding:14px 16px 16px } .win b{ display:block; font-size:16.5px } .win span{ font-size:14px; color:#5a6685 }
+.win.next{ background:transparent; border:2px dashed rgba(255,199,44,.7); color:#fff; display:grid; place-items:center; text-align:center; padding:26px; min-height:260px }
+.win.next b{ font-size:22px; color:var(--gold) } .win.next span{ color:var(--dim) }
 
-.hb-ticks{ list-style:none; margin:0; padding:0; display:grid; gap:11px }
-.hb-ticks li{ display:grid; grid-template-columns:24px 1fr; gap:12px; align-items:start; color:var(--dim) }
-.hb-ticks li b{ color:#fff }
-.hb-ticks li::before{ width:22px; height:22px; margin-top:2px; border-radius:50%;
-  background:var(--green); color:#fff; content:"\2713"; font-size:14px; font-weight:900; line-height:22px; text-align:center }
+/* 5. WHAT YOU GET - white band, device mockup */
+.white{ background:#fff; color:var(--ink) }
+.white .tag{ background:rgba(0,177,79,.12); color:#00843b }
+.dev{ position:relative; padding-bottom:12%; }
+.lap{ border-radius:14px 14px 0 0; background:#1c2230; padding:14px 14px 0; box-shadow:0 30px 70px rgba(0,30,90,.25) }
+.lap img{ height:auto; border-radius:6px 6px 0 0; aspect-ratio:16/10; object-fit:cover; object-position:top; width:100% }
+.lap + i{ display:block; height:16px; margin:0 -5%; border-radius:0 0 14px 14px; background:linear-gradient(#cfd5e1,#9aa3b5) }
+.mini{ position:absolute; right:-2%; bottom:0; width:28%; aspect-ratio:9/19; border-radius:22px; background:#0e1116; padding:6px; box-shadow:0 24px 50px rgba(0,0,0,.35) }
+.mini img{ width:100%; height:100%; object-fit:cover; object-position:left top; border-radius:17px }
+.ticks{ list-style:none; margin:0; padding:0; display:grid; gap:12px }
+.ticks li{ display:grid; grid-template-columns:28px 1fr; gap:12px; color:#3a4566 }
+.ticks li b{ color:var(--ink) }
+.ticks li::before{ width:26px; height:26px; border-radius:50%; background:var(--green); color:#fff; content:"\2713"; font-size:15px; font-weight:900; line-height:26px; text-align:center }
 
-.hb-steps{ counter-reset:step; list-style:none; margin:0; padding:0; display:grid; gap:14px }
-.hb-steps li{ counter-increment:step; display:grid; grid-template-columns:46px 1fr;
-  gap:18px; align-items:start; padding:18px 0; border-top:1px solid var(--rule) }
-.hb-steps li:last-child{ border-bottom:1px solid var(--rule) }
-.hb-steps li::before{ content:counter(step); grid-row:span 2;
-  width:46px; height:46px; border-radius:50%; background:var(--gold); color:#111;
-  font-weight:800; font-size:19px; display:grid; place-items:center }
-.hb-steps p{ color:var(--dim); font-size:15.5px; margin:.2em 0 0 }
+/* 6. PHOTO STRIP */
+.strip{ display:grid; grid-template-columns:1fr 1fr; min-height:clamp(300px,40vw,520px); padding:0!important }
+.strip figure{ margin:0; position:relative; overflow:hidden }
+.strip img{ width:100%; height:100%; object-fit:cover; transition:transform 6s ease }
+.strip figure:hover img{ transform:scale(1.06) }
+.strip .say{ position:absolute; inset:auto 0 0 0; padding:clamp(20px,3vw,40px); background:linear-gradient(0deg,rgba(0,18,58,.92),rgba(0,18,58,0)); font-weight:800; font-size:clamp(20px,2.4vw,32px); line-height:1.15 }
+@media (max-width:700px){ .strip{ grid-template-columns:1fr } .strip figure{ height:300px } }
 
-/* the price, in full */
-.lp-rows{ border-top:1px solid var(--rule); margin-top:clamp(22px,3vw,34px) }
-.lp-row{ display:flex; justify-content:space-between; align-items:baseline; gap:8px 24px; flex-wrap:wrap;
-  padding:16px 0; border-bottom:1px solid var(--rule) }
-.lp-row span{ color:var(--dim); flex:1 1 320px }
-.lp-row b{ white-space:nowrap }
-.lp-row s{ color:rgba(255,255,255,.55); margin-right:8px; text-decoration-color:#ea2127 }
-.lp-row a{ color:#fff }
-.hb-note{ font-size:14.5px; color:rgba(255,255,255,.62); margin-top:2.2em }
+/* 7. STEPS - four highway exit signs on our road */
+.road{ background:#0c1424; overflow:hidden }
+.road .tag{ background:rgba(0,177,79,.18); color:#5dff9f }
+.lane{ position:relative; margin-top:clamp(30px,4vw,50px); display:grid; gap:22px; grid-template-columns:repeat(4,minmax(0,1fr)) }
+.lane::before{ content:""; position:absolute; left:-10vw; right:-10vw; top:62%; height:70px; background:#2a2f3a;
+  background-image:repeating-linear-gradient(90deg,#fff 0 34px,transparent 34px 70px); background-size:100% 3px; background-repeat:repeat-x; background-position:0 50%; z-index:0 }
+.exit{ position:relative; z-index:1; background:#006b3c; border:3px solid #fff; border-radius:12px; padding:18px 18px 20px; box-shadow:0 18px 36px rgba(0,0,0,.45) }
+.exit::after{ content:""; position:absolute; left:50%; bottom:-80px; width:8px; height:80px; margin-left:-4px; background:#9aa3b5; z-index:-1 }
+.exit small{ display:inline-block; background:#fff; color:#006b3c; font-weight:900; font-size:12px; letter-spacing:.12em; padding:3px 8px; border-radius:4px; margin-bottom:10px }
+.exit h3{ color:#fff } .exit p{ color:rgba(255,255,255,.85); font-size:15px; margin:0 }
+@media (max-width:900px){ .lane{ grid-template-columns:1fr 1fr } .lane::before{ display:none } .exit::after{ display:none } }
+@media (max-width:520px){ .lane{ grid-template-columns:1fr } }
 
-/* questions */
-.lp-faq{ margin-top:clamp(22px,3vw,34px); border-top:1px solid var(--rule) }
-.lp-faq details{ border-bottom:1px solid var(--rule) }
-.lp-faq summary{ cursor:pointer; list-style:none; padding:18px 40px 18px 0; position:relative;
-  font-weight:700; font-size:clamp(17px,1.3vw,19px) }
-.lp-faq summary::-webkit-details-marker{ display:none }
-.lp-faq summary::after{ content:"+"; position:absolute; right:6px; top:12px; font-size:28px; color:var(--gold); font-weight:400 }
-.lp-faq details[open] summary::after{ content:"\2212" }
-.lp-faq details p{ color:var(--dim); margin:0 0 18px; max-width:70ch }
-.lp-faq a{ color:#fff }
+/* 8. NEW YEAR PRICE - gold dust, countdown, price card */
+.ny{ background:#00123a url(../../assets/v2/landing/lp-gold.webp) center/cover; }
+.ny::before{ content:""; position:absolute; inset:0; background:rgba(0,18,58,.55) }
+.ny .tag{ background:var(--gold); color:#111 }
+.count{ display:inline-flex; gap:10px; align-items:center; margin:6px 0 24px; padding:10px 18px; border-radius:12px; background:rgba(255,255,255,.1); border:1px solid rgba(255,199,44,.5); font-weight:800 }
+.count b{ font-size:30px; color:var(--gold); line-height:1 }
+.card{ background:#fff; color:var(--ink); border-radius:18px; padding:clamp(22px,3vw,36px); box-shadow:0 30px 70px rgba(0,0,0,.45); position:relative }
+.card::before{ content:"NEW YEAR DEAL"; position:absolute; top:-14px; left:24px; background:var(--red); color:#fff; font-weight:900; font-size:12px; letter-spacing:.14em; padding:6px 12px; border-radius:6px }
+.card .price{ margin:4px 0 14px } .card .price s{ color:#8a93a8 } .card .price b{ color:var(--navy) } .card .price span{ color:#3a4566 }
+.rows{ border-top:1px solid #e3e8f2 }
+.row{ display:flex; justify-content:space-between; gap:6px 20px; flex-wrap:wrap; padding:13px 0; border-bottom:1px solid #e3e8f2; font-size:15.5px }
+.row span{ color:#3a4566; flex:1 1 260px } .row b{ white-space:nowrap } .row s{ color:#8a93a8; margin-right:6px; text-decoration-color:var(--red) } .row a{ color:var(--navy) }
+.card .btn{ width:100%; margin-top:20px }
 
-/* the contact card, on the same sky as /contact/ */
-.hb-ask{ background:
-    radial-gradient(120% 90% at 50% 0%, rgba(255,255,255,.14), rgba(255,255,255,0) 60%),
-    linear-gradient(180deg,#0459bd 0%,#00287d 100%);
-  display:grid; place-items:center;
-  scroll-margin-top:calc(var(--hh) + var(--hbar) + 8px) }
-.hb-ask .fcard{ width:min(100%,1240px); margin-top:0; --fc-btn:#ffc72c;
-  --fc-edge:rgba(255,255,255,.9);
-  --fc-cast:0 26px 60px rgba(0,10,45,.45), 0 6px 16px rgba(0,10,45,.28) }
+/* 9. QUESTIONS - light, a road sign beside them */
+.faqs .two{ align-items:start; grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr) }
+@media (max-width:900px){ .faqs .two{ grid-template-columns:1fr } }
+.sign{ position:sticky; top:120px; text-align:center }
+.sign .dia{ width:min(70%,240px); aspect-ratio:1; margin:30px auto 40px; transform:rotate(45deg); background:var(--gold); border:8px solid #111; border-radius:18px; display:grid; place-items:center; box-shadow:0 26px 50px rgba(0,0,0,.18) }
+.sign .dia b{ transform:rotate(-45deg); font-size:clamp(70px,9vw,120px); font-weight:900; color:#111; line-height:1 }
+.sign p{ color:#34456b }
+.faq{ border-top:1px solid #d5dcea }
+.faq details{ border-bottom:1px solid #d5dcea }
+.faq summary{ cursor:pointer; list-style:none; padding:18px 44px 18px 0; position:relative; font-weight:700; font-size:clamp(17px,1.3vw,19px); color:var(--ink) }
+.faq summary::-webkit-details-marker{ display:none }
+.faq summary::after{ content:"+"; position:absolute; right:4px; top:10px; width:30px; height:30px; border-radius:50%; background:var(--navy); color:#fff; font-size:22px; line-height:30px; text-align:center }
+.faq details[open] summary::after{ content:"\2212"; background:var(--gold); color:#111 }
+.faq details p{ color:#34456b; margin:0 0 18px; max-width:66ch } .faq a{ color:var(--navy); font-weight:700 }
+
+/* 10. CONTACT CARD, on the site's sky */
+.hb-ask{ background:radial-gradient(120% 90% at 50% 0%,rgba(255,255,255,.14),rgba(255,255,255,0) 60%),linear-gradient(180deg,#0459bd 0%,#00287d 100%);
+  display:grid; place-items:center; scroll-margin-top:calc(var(--hh) + var(--hbar) + 8px) }
+.hb-ask .fcard{ width:min(100%,1240px); margin-top:0; --fc-btn:#ffc72c; --fc-edge:rgba(255,255,255,.9);
+  --fc-cast:0 26px 60px rgba(0,10,45,.45),0 6px 16px rgba(0,10,45,.28) }
 .hb-ask .fcard::after{ box-shadow:inset 0 0 0 1px var(--fc-edge) }
-.lp-ask-h{ text-align:center; margin:0 auto clamp(22px,3vw,34px)!important }
+.ask-h{ text-align:center; margin:0 auto clamp(22px,3vw,34px)!important; max-width:none!important }
 
-.hb-rv{ opacity:0; transform:translateY(28px);
-  transition:opacity .7s ease, transform .7s cubic-bezier(.2,.7,.3,1); transition-delay:var(--rvd,0s) }
-.hb-rv.is-in{ opacity:1; transform:none }
-.hb-rv.hb-rv--x{ transform:translateX(-26px) }
-.hb-rv.hb-rv--x.is-in{ transform:none }
-@media (prefers-reduced-motion: reduce){ .hb-rv, .hb-rv.hb-rv--x{ opacity:1; transform:none; transition:none } .hb-card{ transition:none } }
-@media (max-width:700px){
-  .lp-hero{ background-position:20% 100% }
-  .lp-hero::before{ background:linear-gradient(180deg,rgba(0,40,125,.55) 0%,rgba(0,40,125,.88) 40%,rgba(0,26,82,.97) 100%) }
-}
+.rv{ opacity:0; transform:translateY(30px); transition:opacity .7s ease, transform .7s cubic-bezier(.2,.7,.3,1); transition-delay:var(--d,0s) }
+.rv.is-in{ opacity:1; transform:none }
+@media (prefers-reduced-motion:reduce){ .rv{ opacity:1; transform:none; transition:none } .node,.hub svg.lines line,.q span::after{ animation:none } }
 :root[data-mode="night"] .hb-ask{ background:linear-gradient(180deg,#06214e 0%,#010817 100%) }
 </style>
 </head>
 <body>
 <!--HEADER-->
-<main id="lp-main" class="hb" tabindex="-1">
+<main id="lp-main" class="lp" tabindex="-1">
 
-  <section class="lp-hero" id="hero">
+  <section class="hero" id="hero">
+    <canvas id="fw" aria-hidden="true"></canvas>
+    <div class="yr" aria-hidden="true">2027</div>
     <div class="in">
-      <p class="lp-deal">New Year deal <i>&middot; ends January 31, 2027</i></p>
-      <h1>Customers are looking for you. Make sure they find you.</h1>
-      <p class="hb-lead">Right now someone near you is searching for exactly what you do. If they
-        can't find you, they call the next name on the list. Let's make 2027 the year your
-        business shines.</p>
-      <p class="hb-price"><s>$1,099</s> <b>$699</b>
-        <span>one time &middot; your own business page, hosted for 5 years</span></p>
-      <div class="hb-cta">
-        <a class="hb-btn hb-btn--go" href="#lp-ask">Get your deal</a>
-        <a class="hb-btn hb-btn--ghost" href="#what-you-get">See what you get</a>
-      </div>
-      <p class="lp-gift">Start 2027 strong: order your site by January 31 and get a Highway Biz
-        digital business card free. <a href="/highway-biz/">Learn more</a></p>
+      <p class="badge">New Year deal <i>&middot; ends January 31, 2027</i></p>
+      <h1>Customers are looking for you. <em>Make sure they find you.</em></h1>
+      <p class="lead">Right now someone near you is searching for exactly what you do. If they can't find
+        you, they call the next name on the list. Let's make 2027 the year your business shines.</p>
+      <p class="price"><s>$1,099</s> <b>$699</b><span>one time &middot; your own business page, hosted for 5 years</span></p>
+      <div class="cta"><a class="btn btn-go" href="#lp-ask">Get your deal</a><a class="btn btn-ghost" href="#examples">See real examples</a></div>
+      <p class="gift">Start 2027 strong: order your site by January 31 and get a Highway Biz digital
+        business card free. <a href="/highway-biz/">Learn more</a></p>
     </div>
   </section>
 
-  <section class="hb-dark" id="story">
-    <div class="in lp-split">
+  <section class="light" id="story">
+    <div class="in two">
       <div>
+        <p class="tag">The problem</p>
         <h2>Your competition isn't better than you. They're just easier to find.</h2>
-        <p class="lp-big">People decide in seconds, on their phone. They want to see your work,
-          your reviews, and one button to reach you.</p>
-        <p class="hb-lead">A Facebook page alone often doesn't show that to people who aren't on
-          Facebook. Your own page does, for everyone, on any phone. We're a local team in Spring
-          Hill, and we build it around your business, not a template.</p>
+        <p class="lead">People decide in seconds, on their phone. They tap the business that shows its
+          work, its reviews and one button to call. If all they find is your name, they keep scrolling.</p>
+        <p class="lead">Your own page fixes that, for everyone, on any phone. We're a local team in
+          Spring Hill, and we build it around your business, not a template.</p>
       </div>
-      <img src="../../assets/v2/consulting/cs-ind-local.webp" width="900" height="600"
-           alt="A local business owner smiling in the doorway of her shop" loading="lazy" decoding="async">
-    </div>
-  </section>
-
-  <section class="hb-darker" id="shine">
-    <div class="in">
-      <h2>One link that works everywhere you show up.</h2>
-      <p class="hb-lead">Your page becomes the place every post, ad and conversation sends people.</p>
-      <div class="hb-grid">
-        <div class="hb-card"><h3>Share it anywhere</h3>
-          <p>Put your link on Facebook, Instagram, your Google profile, your truck and your
-            business card. Every customer lands in the same place.</p></div>
-        <div class="hb-card"><h3>Send your ads somewhere</h3>
-          <p>Running ads? Your page gives every click a clear place to go, with your work and a
-            way to reach you.</p></div>
-        <div class="hb-card"><h3>Look like the pro you are</h3>
-          <p>Your real photos, your logo and what your customers already say about you, in a
-            design made for your trade.</p></div>
-        <div class="hb-card"><h3>One tap to reach you</h3>
-          <p>Call, directions and hours right there, so a curious visitor becomes a booked job.</p></div>
+      <div style="position:relative">
+        <div class="phone" aria-label="Example phone search: a competitor with a website gets the call, a business without one is skipped" role="img">
+          <div class="scr">
+            <div class="q"><span id="qt">ac repair near me</span></div>
+            <div class="res top"><b>The other guys</b><span class="st">&#9733;&#9733;&#9733;&#9733;&#9733;</span> 4.9 &middot; Open now
+              <div class="bt"><i>Website</i><i>Call</i><i>Directions</i></div></div>
+            <div class="res you"><b>Your business</b><span class="st">&#9733;&#9733;&#9733;&#9733;&#9733;</span> 4.9
+              <br><span class="no">No website</span></div>
+            <div class="res" style="opacity:.35"><b>Another shop</b>Open now</div>
+          </div>
+        </div>
+        <div class="arrow"><svg viewBox="0 0 80 40" aria-hidden="true"><path d="M78 30C50 34 24 26 6 8M6 8l2 14M6 8l14 2" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>Same stars. No website. That call goes to someone else.</div>
       </div>
     </div>
   </section>
 
-  <section class="hb-dark" id="what-you-get">
-    <div class="in">
-      <h2>Everything your page needs, in one price.</h2>
-      <ul class="hb-ticks">
-        <li><span><b>Your own page</b> at highway19media.com/your-business</span></li>
-        <li><span><b>Designed for your business</b>: your photos, logo, services and hours</span></li>
-        <li><span><b>Works on every phone</b> and computer</span></li>
-        <li><span><b>Linked to your Google and Facebook</b> pages</span></li>
-        <li><span><b>One round of changes</b> before it goes live</span></li>
-        <li><span><b>Hosted and kept running</b> by us for 5 full years</span></li>
-        <li><span><b>No monthly bills</b> and no auto-renewal</span></li>
-      </ul>
-    </div>
-  </section>
-
-  <section class="hb-darker" id="lp-how" data-section="how-it-works">
-    <div class="in">
-      <h2>From hello to live in four easy steps.</h2>
-      <ol class="hb-steps">
-        <li><h3>Say hello</h3>
-          <p>Tell us about your business. If we already made you a page, just reply to our email.</p></li>
-        <li><h3>Get one invoice</h3>
-          <p>$699, one time. No contracts and no monthly plan.</p></li>
-        <li><h3>Send your photos and logo</h3>
-          <p>A few pictures of your work, your hours and your services. We do the rest.</p></li>
-        <li><h3>Go live and share your link</h3>
-          <p>You check it, we make your changes, and your page goes live with your own link.</p></li>
-      </ol>
-    </div>
-  </section>
-
-  <section class="hb-dark" id="price">
-    <div class="in">
-      <h2>A New Year price, until January 31.</h2>
-      <p class="hb-lead">To start 2027 strong, we're building pages for local businesses at a
-        special price. <b>After January 31, the price goes back to $1,099.</b></p>
-      <div class="lp-rows">
-        <div class="lp-row"><span>Your page, designed, hosted and kept running for 5 years</span><b><s>$1,099</s>$699 one time</b></div>
-        <div class="lp-row"><span>Order your site by January 31 and get a Highway Biz digital business card (<a href="/highway-biz/">learn more</a>)</span><b><s>$199</s>Free</b></div>
-        <div class="lp-row"><span>Changes later, like new hours, photos or a special. Email us, done within 24 hours</span><b>$69 an hour</b></div>
-        <div class="lp-row"><span>After 5 years, if you want to keep it</span><b>$199 a year</b></div>
-        <div class="lp-row"><span>Auto-renewal or surprise charges</span><b>Never</b></div>
+  <section class="gold" id="shine">
+    <div class="in two">
+      <div>
+        <p class="tag">The fix</p>
+        <h2>One link that works everywhere you show up.</h2>
+        <p class="lead">Every post, ad and conversation sends people to the same place: your page.</p>
+        <div class="perks">
+          <div class="perk"><h3>Share it anywhere</h3><p>Facebook, Instagram, your Google profile, texts and flyers.</p></div>
+          <div class="perk"><h3>Send your ads there</h3><p>Every click lands on your work and a way to reach you.</p></div>
+          <div class="perk"><h3>Look like the pro you are</h3><p>Your photos, logo and what customers say about you.</p></div>
+          <div class="perk"><h3>One tap to reach you</h3><p>Call, directions and hours, right there.</p></div>
+        </div>
       </div>
-      <p class="hb-note">Changes are billed in half-hour steps, 30 minutes minimum.</p>
+      <div class="hub" aria-hidden="true">
+        <svg class="lines" viewBox="0 0 100 100" preserveAspectRatio="none">
+          <line x1="50" y1="50" x2="50" y2="9"/><line x1="50" y1="50" x2="86" y2="29"/><line x1="50" y1="50" x2="86" y2="71"/>
+          <line x1="50" y1="50" x2="50" y2="91"/><line x1="50" y1="50" x2="14" y2="71"/><line x1="50" y1="50" x2="14" y2="29"/></svg>
+        <div class="core"><div><b>Your page</b><span>highway19media.com/<br>your-business</span></div></div>
+        <div class="node" style="left:50%;top:9%"><div><i style="background:#1877f2">f</i>Facebook</div></div>
+        <div class="node" style="left:86%;top:29%;animation-delay:.6s"><div><i style="background:linear-gradient(45deg,#f9a826,#e1306c,#833ab4)">&#9711;</i>Instagram</div></div>
+        <div class="node" style="left:86%;top:71%;animation-delay:1.2s"><div><i style="background:#4285f4">G</i>Google</div></div>
+        <div class="node" style="left:50%;top:91%;animation-delay:1.8s"><div><i style="background:var(--red)">&#9654;</i>Your ads</div></div>
+        <div class="node" style="left:14%;top:71%;animation-delay:2.4s"><div><i style="background:var(--navy)">&#9742;</i>Biz card</div></div>
+        <div class="node" style="left:14%;top:29%;animation-delay:3s"><div><i style="background:var(--green)">&#9993;</i>Texts</div></div>
+      </div>
     </div>
   </section>
 
-  <section class="hb-darker" id="faq" data-section="questions">
+  <section class="dark" id="examples">
     <div class="in">
-      <h2>Questions business owners ask us.</h2>
-      <div class="lp-faq">
+      <p class="tag">Real work</p>
+      <h2>Pages we built for real people, right here.</h2>
+      <p class="lead" style="color:var(--dim)">Open any of them on your phone. Yours is designed around your business the same way.</p>
+      <div class="gal">
+        <a class="win" href="/community/carpenterrick/"><div class="bar"><i></i><i></i><i></i></div>
+          <img src="../../assets/v2/landing/lp-ex-rick.webp" width="960" height="527" alt="Carpenter Rick's landing page: custom-built wood cabin sheds, with a booking form" loading="lazy" decoding="async">
+          <figcaption><b>Carpenter Rick</b><span>Landing page &middot; cabin sheds &middot; Spring Hill</span></figcaption></a>
+        <a class="win" href="https://www.adamayashmusic.com/"><div class="bar"><i></i><i></i><i></i></div>
+          <img src="../../assets/v2/landing/lp-ex-aam.webp" width="960" height="527" alt="Adam Ayash Music website: a desert scene with floating music notes" loading="lazy" decoding="async">
+          <figcaption><b>Adam Ayash Music</b><span>Artist website &middot; music, videos, merch</span></figcaption></a>
+        <a class="win" href="/"><div class="bar"><i></i><i></i><i></i></div>
+          <img src="../../assets/v2/landing/lp-ex-home.webp" width="960" height="527" alt="Highway 19 Media home page: a highway sign gantry pointing to our services" loading="lazy" decoding="async">
+          <figcaption><b>Highway 19 Media</b><span>Our own site &middot; Spring Hill</span></figcaption></a>
+        <a class="win next" href="#lp-ask"><div><b>Your business<br>could be next</b><br><span>Get your page by January 31</span></div></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="white" id="what-you-get">
+    <div class="in two">
+      <div class="dev" aria-hidden="true">
+        <div class="lap"><img src="../../assets/v2/landing/lp-ex-rick.webp" width="960" height="527" alt="" loading="lazy" decoding="async"></div><i></i>
+        <div class="mini"><img src="../../assets/v2/biz/card-carpenterrick-v1.jpg" width="390" height="720" alt="" loading="lazy" decoding="async"></div>
+      </div>
+      <div>
+        <p class="tag">What you get</p>
+        <h2>Everything your page needs, in one price.</h2>
+        <ul class="ticks">
+          <li><span><b>Your own page</b> at highway19media.com/your-business</span></li>
+          <li><span><b>Designed for your business</b>: your photos, logo, services and hours</span></li>
+          <li><span><b>Looks great on every phone</b> and computer</span></li>
+          <li><span><b>Linked to your Google and Facebook</b> pages</span></li>
+          <li><span><b>One round of changes</b> before it goes live</span></li>
+          <li><span><b>Hosted and kept running</b> by us for 5 full years</span></li>
+          <li><span><b>No monthly bills</b> and no auto-renewal</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="strip" aria-label="Local businesses">
+    <figure><img src="../../assets/v2/landing/lp-owner-bar.webp" width="900" height="600" alt="A smiling owner behind the counter of her bar" loading="lazy" decoding="async"><figcaption class="say">For the shops, kitchens and counters along Highway 19.</figcaption></figure>
+    <figure><img src="../../assets/v2/landing/lp-tech.webp" width="1100" height="733" alt="A technician testing a repair with a multimeter" loading="lazy" decoding="async"><figcaption class="say">For the crews, garages and techs who keep it running.</figcaption></figure>
+  </section>
+
+  <section class="road" id="lp-how" data-section="how-it-works">
+    <div class="in">
+      <p class="tag">How it works</p>
+      <h2>Four exits from hello to live.</h2>
+      <div class="lane">
+        <div class="exit"><small>EXIT 1</small><h3>Say hello</h3><p>Tell us about your business, or reply to the page we already made you.</p></div>
+        <div class="exit"><small>EXIT 2</small><h3>One invoice</h3><p>$699, one time. No contract, no monthly plan.</p></div>
+        <div class="exit"><small>EXIT 3</small><h3>Send your photos</h3><p>A few pictures, your logo, hours and services. We do the rest.</p></div>
+        <div class="exit"><small>EXIT 4</small><h3>Go live and share</h3><p>You check it, we fix what you want, and you get your link.</p></div>
+      </div>
+      <div style="height:110px" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <section class="ny" id="price">
+    <div class="in two">
+      <div>
+        <p class="tag">New Year price</p>
+        <h2>Start 2027 strong. This price ends January 31.</h2>
+        <p class="count" id="count" hidden><b id="days">0</b> days left at this price</p>
+        <p class="lead" style="color:#fff">We're building pages for local businesses at a special price to kick off
+          the year. <b>After January 31, the price goes back to $1,099.</b></p>
+      </div>
+      <div class="card">
+        <p class="price"><s>$1,099</s> <b>$699</b><span>one time &middot; 5 years included</span></p>
+        <div class="rows">
+          <div class="row"><span>Your page, designed, hosted and kept running for 5 years</span><b><s>$1,099</s>$699</b></div>
+          <div class="row"><span>Order by January 31 and get a Highway Biz digital business card (<a href="/highway-biz/">learn more</a>)</span><b><s>$199</s>Free</b></div>
+          <div class="row"><span>Changes later, done within 24 hours (30 minutes minimum)</span><b>$69 an hour</b></div>
+          <div class="row"><span>After 5 years, if you want to keep it</span><b>$199 a year</b></div>
+          <div class="row"><span>Auto-renewal or surprise charges</span><b>Never</b></div>
+        </div>
+        <a class="btn btn-go" href="#lp-ask">Get your deal</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="light faqs" id="faq" data-section="questions">
+    <div class="in two">
+      <div class="sign">
+        <div class="dia" aria-hidden="true"><b>?</b></div>
+        <h2 style="margin-left:auto;margin-right:auto">Questions owners ask us.</h2>
+        <p>Don't see yours? <a href="#lp-ask" style="color:var(--navy);font-weight:700">Ask us</a>, a real person answers.</p>
+      </div>
+      <div class="faq">
         <details open><summary>Do I need a website already?</summary>
           <p>No. Your page is your website. Many of the businesses we work with only had a Facebook page.</p></details>
         <details><summary>Do I need to buy a domain or hosting?</summary>
@@ -313,35 +413,55 @@ body{ margin:0; background:#00287d }
   </section>
 
   <section class="hb-ask" id="lp-ask" data-section="get-your-deal" aria-labelledby="lp-ask-h">
-    <div class="in">
-      <h2 id="lp-ask-h" class="lp-ask-h">Ready to be found in 2027? Let's talk.</h2>
-    </div>
+    <div class="in"><h2 id="lp-ask-h" class="ask-h">Ready to be found in 2027? Let's talk.</h2></div>
     <!--FORM-CARD-->
   </section>
 
 </main>
 
 <script>
-/* every section below the hero rises in as it scrolls into view */
+/* New Year fireworks over the hero: one canvas, sparks in a typed list, paused off-screen */
+(function () {
+  var cv = document.getElementById('fw'); if (!cv || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var cx = cv.getContext('2d'), W = 0, H = 0, dpr = Math.min(devicePixelRatio || 1, 2), sp = [], on = true, raf = 0, next = 0;
+  var COL = ['#ffc72c', '#ffffff', '#ea2127', '#4285f4', '#ffe08a'];
+  function size() { var r = cv.getBoundingClientRect(); W = r.width; H = r.height; cv.width = W * dpr; cv.height = H * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0); }
+  function burst() {
+    var x = W * (0.45 + Math.random() * 0.5), y = H * (0.12 + Math.random() * 0.35), c = COL[(Math.random() * COL.length) | 0], n = 70;
+    for (var i = 0; i < n; i++) { var a = Math.PI * 2 * i / n, v = 1.6 + Math.random() * 2.4;
+      sp.push({ x: x, y: y, px: x, py: y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: 1, c: c }); }
+  }
+  function tick(t) {
+    cx.clearRect(0, 0, W, H);
+    if (t > next) { burst(); next = t + 700 + Math.random() * 900; }
+    for (var i = sp.length - 1; i >= 0; i--) { var s = sp[i];
+      s.px = s.x; s.py = s.y; s.vx *= 0.985; s.vy = s.vy * 0.985 + 0.035; s.x += s.vx; s.y += s.vy; s.life -= 0.012;
+      if (s.life <= 0) { sp.splice(i, 1); continue; }
+      cx.globalAlpha = s.life; cx.strokeStyle = s.c; cx.lineWidth = 2; cx.beginPath(); cx.moveTo(s.px - s.vx * 2, s.py - s.vy * 2); cx.lineTo(s.x, s.y); cx.stroke(); }
+    cx.globalAlpha = 1; raf = on ? requestAnimationFrame(tick) : 0;
+  }
+  size(); addEventListener('resize', size);
+  new IntersectionObserver(function (e) { on = e[0].isIntersecting; if (on && !raf) raf = requestAnimationFrame(tick); }).observe(cv);
+})();
+/* days left at the New Year price */
+(function () {
+  var end = new Date(2027, 1, 1), d = Math.ceil((end - new Date()) / 864e5), el = document.getElementById('count');
+  if (el && d > 0) { document.getElementById('days').textContent = d; el.hidden = false; }
+})();
+/* the search box types itself */
+(function () {
+  var q = document.getElementById('qt'); if (!q || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var words = ['ac repair near me', 'bakery spring hill', 'tire shop open now', 'lawn care hudson fl', 'plumber near me'], w = 0, i = 0, del = false;
+  setInterval(function () { var s = words[w];
+    if (!del) { i++; if (i > s.length + 12) del = true; } else { i -= 2; if (i <= 0) { del = false; w = (w + 1) % words.length; i = 0; } }
+    q.textContent = s.slice(0, Math.max(0, Math.min(i, s.length))); }, 90);
+})();
+/* every block rises in as it arrives */
 (function () {
   if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  var groups = [
-    ['#story .lp-split > div > *', ''], ['#story .lp-split > img', ''],
-    ['#shine .in > h2, #shine .in > p', ''], ['#shine .hb-card', ''],
-    ['#what-you-get .in > h2', ''], ['#what-you-get .hb-ticks > li', 'hb-rv--x'],
-    ['#lp-how .in > h2', ''], ['#lp-how .hb-steps > li', 'hb-rv--x'],
-    ['#price .in > *', ''], ['#faq .in > h2', ''], ['#lp-ask > *', '']
-  ];
-  var io = new IntersectionObserver(function (es) {
-    es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } });
-  }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
-  groups.forEach(function (g) {
-    var els = document.querySelectorAll(g[0]);
-    for (var i = 0; i < els.length; i++) {
-      var el = els[i]; el.classList.add('hb-rv'); if (g[1]) el.classList.add(g[1]);
-      el.style.setProperty('--rvd', Math.min(i * 0.08, 0.48) + 's'); io.observe(el);
-    }
-  });
+  var els = document.querySelectorAll('.lp section:not(.hero) .in > *, .lp section:not(.hero) .two > * > *, .gal > *, .lane > *, .perks > *, .strip figure');
+  var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } }); }, { threshold: .1, rootMargin: '0px 0px -6% 0px' });
+  [].forEach.call(els, function (el, k) { if (el.closest('.hb-ask') || el.parentElement.closest('.hub,.phone,.dev')) return; el.classList.add('rv'); el.style.setProperty('--d', (k % 4) * 0.08 + 's'); io.observe(el); });
 })();
 </script>
 <!--FOOTER-->
