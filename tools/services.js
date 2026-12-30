@@ -34,7 +34,7 @@ module.exports = [
     color: '#009245',
     icon: 'icon-webdesign.webp',
     title: 'Website Design in Spring Hill, FL | Highway 19 Media',
-    desc: 'Custom websites for every budget in Spring Hill & Tampa Bay: landing pages from $699, business ' +
+    desc: 'Custom websites for every budget in Spring Hill & Tampa Bay: landing pages from $1,099, business ' +
           'sites from about $2,000, online stores and custom builds.',
     h1: 'Website Design in Spring Hill, FL',
     lead: [
@@ -42,9 +42,9 @@ module.exports = [
       'impression, explain what you do, and give customers a clear direction to your business.'
     ],
     serviceType: 'Website design',
-    offers: [['Landing page', 699], ['Business website', 2000]],
+    offers: [['Landing page', 1099], ['Business website', 2000]],
     catalog: [
-      ['Landing Pages', 'A professional online address for a business, service or campaign: one simple place to learn, contact and order. From $699.'],
+      ['Landing Pages', 'A professional online address for a business, service or campaign: one simple place to learn, contact and order. From $1,099.'],
       ['Business Websites', 'A complete online home with dedicated pages for services, work, company and customers. From about $2,000.'],
       ['Online Stores', 'Products, payments, shipping and inventory on Shopify or WooCommerce, from a small product line to a complete store.'],
       ['Artist & Portfolio Websites', 'Galleries, video, audio, projects, bio and contact for photographers, musicians, artists and creators.'],

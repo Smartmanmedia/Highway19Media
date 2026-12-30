@@ -263,7 +263,7 @@ const bizOut = minifyHtml(rd('build/v2/highway-biz.html')
 wr('highway-biz/index.html', bizOut);
 
 /* 4a-iii. YOUR BUSINESS LANDING PAGE. The New Year offer for local
- *         businesses: their own page on our domain, $699 for 5 years.
+ *         businesses: their own page on our domain, $1,099 for 5 years.
  *         Built exactly like /highway-biz/ above, so it shares the header,
  *         footer, contact card and the .hb look. */
 const lpOut = minifyHtml(rd('build/v2/landing-page.html')
