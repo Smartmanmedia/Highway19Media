@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Your Business Landing Page - $1,099 One Time | Highway 19 Media</title>
+<title>Your Business Landing Page: $1,099, hosted 5 years | Highway 19 Media</title>
 <meta name="description" content="Customers are looking for you. Your own business page, designed by a local Spring Hill team and hosted for 5 years. $1,099 one time. Order by January 31, 2027 and get a free Highway Biz card.">
 <link rel="canonical" href="https://highway19media.com/landing-page/">
 <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
@@ -217,7 +217,7 @@ body{ margin:0; background:#00287d }
 .count{ display:inline-flex; gap:10px; align-items:center; margin:6px 0 24px; padding:10px 18px; border-radius:12px; background:rgba(255,255,255,.1); border:1px solid rgba(255,199,44,.5); font-weight:800 }
 .count b{ font-size:30px; color:var(--gold); line-height:1 }
 .card{ background:#fff; color:var(--ink); border-radius:18px; padding:clamp(22px,3vw,36px); box-shadow:0 30px 70px rgba(0,0,0,.45); position:relative }
-.card::before{ content:"NEW YEAR DEAL"; position:absolute; top:-14px; left:24px; background:var(--red); color:#fff; font-weight:900; font-size:12px; letter-spacing:.14em; padding:6px 12px; border-radius:6px }
+.card::before{ content:none; position:absolute; top:-14px; left:24px; background:var(--red); color:#fff; font-weight:900; font-size:12px; letter-spacing:.14em; padding:6px 12px; border-radius:6px }
 .card .price{ margin:4px 0 14px } .card .price s{ color:#8a93a8 } .card .price b{ color:var(--navy) } .card .price span{ color:#3a4566 }
 .rows{ border-top:1px solid #e3e8f2 }
 .row{ display:flex; justify-content:space-between; gap:6px 20px; flex-wrap:wrap; padding:13px 0; border-bottom:1px solid #e3e8f2; font-size:15.5px }
@@ -261,14 +261,13 @@ body{ margin:0; background:#00287d }
     <canvas id="fw" aria-hidden="true"></canvas>
     <div class="yr" aria-hidden="true">2027</div>
     <div class="in">
-      <p class="badge">New Year offer <i>&middot; free business card if you order by January 31, 2027</i></p>
       <h1>Customers are looking for you. <em>Make sure they find you.</em></h1>
       <p class="lead">Right now someone near you is searching for exactly what you do. If they can't find
         you, they call the next name on the list. Let's make 2027 the year your business shines.</p>
-      <p class="price"><b>$1,099</b><span>one time &middot; your own business page, hosted for 5 years</span></p>
-      <div class="cta"><a class="btn btn-go" href="#lp-ask">Get your deal</a><a class="btn btn-ghost" href="#examples">See examples</a></div>
-      <p class="gift">Start 2027 strong: order your site by January 31 and get a Highway Biz digital
-        business card free. <a href="/highway-biz/">Learn more</a></p>
+      <p class="price"><b>$1,099</b><span>One time, no monthly plan. That's about $18 a month over 5 years, paid once.<br>Your own business page, hosted for 5 years</span></p>
+      <div class="cta"><a class="btn btn-go" href="#lp-ask">Get your page</a><a class="btn btn-ghost" href="#examples">See examples</a></div>
+      <p class="gift">Order by January 31, 2027 and your Highway Biz digital business card is included
+        free. <a href="/highway-biz/">Learn more</a></p>
     </div>
   </section>
 
@@ -401,7 +400,7 @@ body{ margin:0; background:#00287d }
           the year. <b>$1,099 one time, 5 years of hosting included.</b></p>
       </div>
       <div class="card">
-        <p class="price"><b>$1,099</b><span>one time &middot; 5 years included</span></p>
+        <p class="price"><b>$1,099</b><span>One time, no monthly plan. That's about $18 a month over 5 years, paid once.<br>Your own business page, 5 years included</span></p>
         <div class="rows">
           <div class="row"><span>Your page, designed, hosted and kept running for 5 years</span><b>$1,099</b></div>
           <div class="row"><span>Order by January 31 and get a Highway Biz digital business card (<a href="/highway-biz/">learn more</a>)</span><b>Free</b></div>
@@ -409,7 +408,7 @@ body{ margin:0; background:#00287d }
           <div class="row"><span>After 5 years, if you want to keep it</span><b>$199 a year</b></div>
           <div class="row"><span>Auto-renewal or surprise charges</span><b>Never</b></div>
         </div>
-        <a class="btn btn-go" href="#lp-ask">Get your deal</a>
+        <a class="btn btn-go" href="#lp-ask">Get your page</a>
       </div>
     </div>
   </section>
@@ -439,7 +438,7 @@ body{ margin:0; background:#00287d }
         <details><summary>Can I use it in my ads and posts?</summary>
           <p>Yes, that's what it's for. Share the link anywhere: social media, ads, texts, flyers, your truck.</p></details>
         <details><summary>How do I get the free business card?</summary>
-          <p>It's our New Year promotion for businesses that want to start 2027 strong. Order your site by January 31, 2027 and your Highway Biz digital business card is included free. <a href="/highway-biz/">See how the card works</a>.</p></details>
+          <p>Order your site by January 31, 2027 and your Highway Biz digital business card is included free. <a href="/highway-biz/">See how the card works</a>.</p></details>
         <details><summary>How do I pay?</summary>
           <p>We send you one invoice for $1,099. You pay it once, and that's it for 5 years.</p></details>
       </div>
@@ -477,7 +476,7 @@ body{ margin:0; background:#00287d }
   size(); addEventListener('resize', size);
   new IntersectionObserver(function (e) { on = e[0].isIntersecting; if (on && !raf) raf = requestAnimationFrame(tick); }).observe(cv);
 })();
-/* days left at the New Year price */
+/* days left to get the free business card */
 (function () {
   var end = new Date(2027, 1, 1), d = Math.ceil((end - new Date()) / 864e5), el = document.getElementById('count');
   if (el && d > 0) { document.getElementById('days').textContent = d; el.hidden = false; }
