@@ -133,9 +133,10 @@ body{ margin:0; background:#00287d }
 /* 4. EXAMPLES - real pages we built, in browser frames */
 .dark{ background:linear-gradient(180deg,#001a52,#00123a) }
 .dark .tag{ background:rgba(255,199,44,.15); color:var(--gold) }
-.gal{ display:grid; gap:clamp(18px,2.4vw,28px); grid-template-columns:repeat(4,minmax(0,1fr)); margin-top:clamp(26px,3vw,40px) }
+.gal{ display:grid; gap:clamp(18px,2.4vw,28px); grid-template-columns:repeat(3,minmax(0,1fr)); margin-top:clamp(26px,3vw,40px) }
+.gal .win.next{ grid-column:span 2 }
 @media (max-width:1000px){ .gal{ grid-template-columns:repeat(2,minmax(0,1fr)) } }
-@media (max-width:560px){ .gal{ grid-template-columns:1fr } }
+@media (max-width:560px){ .gal{ grid-template-columns:1fr } .gal .win.next{ grid-column:auto } }
 .win{ background:#fff; border-radius:12px; overflow:hidden; box-shadow:0 26px 60px rgba(0,0,0,.45); transition:transform .3s; text-decoration:none; color:var(--ink); display:block }
 .win:hover{ transform:translateY(-6px) rotate(-.6deg) }
 .win .bar{ display:flex; gap:6px; padding:10px 12px; background:#eef1f6 }
@@ -236,7 +237,7 @@ body{ margin:0; background:#00287d }
       <p class="lead">Right now someone near you is searching for exactly what you do. If they can't find
         you, they call the next name on the list. Let's make 2027 the year your business shines.</p>
       <p class="price"><s>$1,099</s> <b>$699</b><span>one time &middot; your own business page, hosted for 5 years</span></p>
-      <div class="cta"><a class="btn btn-go" href="#lp-ask">Get your deal</a><a class="btn btn-ghost" href="#examples">See real examples</a></div>
+      <div class="cta"><a class="btn btn-go" href="#lp-ask">Get your deal</a><a class="btn btn-ghost" href="#examples">See examples</a></div>
       <p class="gift">Start 2027 strong: order your site by January 31 and get a Highway Biz digital
         business card free. <a href="/highway-biz/">Learn more</a></p>
     </div>
@@ -298,19 +299,22 @@ body{ margin:0; background:#00287d }
 
   <section class="dark" id="examples">
     <div class="in">
-      <p class="tag">Real work</p>
-      <h2>Pages we built for real people, right here.</h2>
-      <p class="lead" style="color:var(--dim)">Open any of them on your phone. Yours is designed around your business the same way.</p>
+      <p class="tag">Examples</p>
+      <h2>Pages we design for local businesses, right here.</h2>
+      <p class="lead" style="color:var(--dim)">Open any of them on your phone. Yours is designed around your business the same way. Carpenter Rick is a real customer; the other three are sample designs for invented businesses.</p>
       <div class="gal">
         <a class="win" href="/community/carpenterrick/"><div class="bar"><i></i><i></i><i></i></div>
           <img src="../../assets/v2/landing/lp-ex-rick.webp" width="960" height="527" alt="Carpenter Rick's landing page: custom-built wood cabin sheds, with a booking form" loading="lazy" decoding="async">
           <figcaption><b>Carpenter Rick</b><span>Landing page &middot; cabin sheds &middot; Spring Hill</span></figcaption></a>
-        <a class="win" href="https://www.adamayashmusic.com/"><div class="bar"><i></i><i></i><i></i></div>
-          <img src="../../assets/v2/landing/lp-ex-aam.webp" width="960" height="527" alt="Adam Ayash Music website: a desert scene with floating music notes" loading="lazy" decoding="async">
-          <figcaption><b>Adam Ayash Music</b><span>Artist website &middot; music, videos, merch</span></figcaption></a>
-        <a class="win" href="/"><div class="bar"><i></i><i></i><i></i></div>
-          <img src="../../assets/v2/landing/lp-ex-home.webp" width="960" height="527" alt="Highway 19 Media home page: a highway sign gantry pointing to our services" loading="lazy" decoding="async">
-          <figcaption><b>Highway 19 Media</b><span>Our own site &middot; Spring Hill</span></figcaption></a>
+        <a class="win" href="/community/heron-landing-pools/"><div class="bar"><i></i><i></i><i></i></div>
+          <img src="../../assets/v2/landing/lp-ex-heron.webp" width="960" height="527" alt="Sample design for an invented pool builder: a screened pool at sunset" loading="lazy" decoding="async">
+          <figcaption><b>Heron Landing Pools &amp; Spas</b><span>Sample design &middot; pools &middot; Spring Hill</span></figcaption></a>
+        <a class="win" href="/community/larkspur-auto-detailing/"><div class="bar"><i></i><i></i><i></i></div>
+          <img src="../../assets/v2/landing/lp-ex-larkspur.webp" width="960" height="527" alt="Sample design for an invented auto detailing business: a glossy black car in a driveway" loading="lazy" decoding="async">
+          <figcaption><b>Larkspur Auto Detailing</b><span>Sample design &middot; auto detailing &middot; Spring Hill</span></figcaption></a>
+        <a class="win" href="/community/brightwater-pressure-washing/"><div class="bar"><i></i><i></i><i></i></div>
+          <img src="../../assets/v2/landing/lp-ex-brightwater.webp" width="960" height="527" alt="Sample design for an invented pressure washing business: a worker cleaning a driveway" loading="lazy" decoding="async">
+          <figcaption><b>Brightwater Pressure Washing</b><span>Sample design &middot; pressure washing &middot; Spring Hill</span></figcaption></a>
         <a class="win next" href="#lp-ask"><div><b>Your business<br>could be next</b><br><span>Get your page by January 31</span></div></a>
       </div>
     </div>

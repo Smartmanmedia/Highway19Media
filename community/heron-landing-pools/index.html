@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Sample design: Heron Landing Pools & Spas | Spring Hill, FL</title>
+<meta name="description" content="Sample website design for an invented pool builder in Spring Hill, FL, made by Highway 19 Media.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@600;800&family=Roboto+Slab:wght@600;700;800;900&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{--orange:#E2733F;--coral:#D4493F;--magenta:#B1154A;--black:#060606;--night:#1C0E15;--ink:#1A1216;--paper:#FFFBF6;--sand:#FBF1E8;--light:#FFB48C}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--sand);color:var(--ink);font:400 18px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:hidden}
+h1,h2,h3{font-family:"Roboto Slab",Georgia,serif;line-height:1.05}
+h2{font-size:clamp(2.3rem,5vw,3.6rem);font-weight:800}
+h3{font-size:1.85rem;font-weight:700}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+.wrap{max-width:1140px;margin:0 auto;padding:0 22px}
+section{padding:76px 0}
+.lead{max-width:640px;margin-top:12px;font-size:1.15rem}
+.fine{font-size:1rem;color:#5a4a50;margin-top:14px}
+
+
+.first{height:100vh;height:100svh;min-height:560px;display:flex;flex-direction:column}
+.first>header,.first>.preview{flex:none}
+.preview{background:var(--ink);color:#fff;text-align:center;font-size:.82rem;padding:6px 14px;line-height:1.4}
+header{background:#fff;color:var(--ink);border-bottom:5px solid var(--coral);border-image:linear-gradient(90deg,var(--orange),var(--coral),var(--magenta)) 1}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:18px;padding-top:12px;padding-bottom:12px;max-width:1600px;padding-left:clamp(22px,6vw,110px);padding-right:clamp(22px,6vw,110px)}
+.logo svg{display:block;height:clamp(54px,7vh,80px);width:auto}
+nav{display:flex;gap:24px;font-weight:600;font-size:1.05rem}
+nav a{text-decoration:none}nav a:hover{color:var(--coral)}
+.tel{font-weight:700;text-decoration:none;white-space:nowrap;color:var(--coral);border-bottom:2px solid var(--coral);font-size:1.1rem}
+@media(max-width:980px){nav{display:none}}
+
+.photo{flex:1;min-height:0;display:flex;align-items:center;position:relative;overflow:hidden;color:#fff;background:#2a1520}
+.photo>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:65% 60%;color:transparent}
+.photo::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(28,10,18,.88) 0%,rgba(28,10,18,.62) 38%,rgba(28,10,18,.08) 70%,rgba(28,10,18,0) 100%)}
+.photo .in{position:relative;z-index:2;width:100%;max-width:1600px;margin:0 auto;padding:0 clamp(22px,6vw,110px)}
+.kicker{color:var(--light);font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:1rem;margin-bottom:10px}
+.photo h1{font-size:clamp(2.6rem,min(5.6vw,9.5vh),5.6rem);line-height:1.02;font-weight:800;text-shadow:0 2px 18px rgba(0,0,0,.3)}
+.photo h1 em{font-style:normal;color:var(--light);display:block}
+.photo .sub{font-size:clamp(1.25rem,min(2vw,3.2vh),1.7rem);line-height:1.3;font-weight:600;max-width:34ch;margin:clamp(10px,2vh,20px) 0 6px}
+.photo .also{font-size:1.1rem;color:#F6E3DA;max-width:44ch;margin-bottom:clamp(12px,2.4vh,24px)}
+.badges{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:clamp(14px,3vh,28px)}
+.badges span{display:inline-block;background:rgba(255,255,255,.14);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.3);border-radius:40px;padding:7px 16px;font-weight:700;font-size:1rem}
+.badges b{color:#FFD166}
+.act{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center}
+.btn{display:inline-block;background:var(--coral);color:#fff;font:800 1.35rem/1 "Roboto Slab",Georgia,serif;padding:17px 28px;border-radius:40px;text-decoration:none;box-shadow:0 5px 0 #8A2230}
+.btn:hover{background:#DF5A4F}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 #8A2230}
+@media(max-width:700px){
+ .first{height:calc(100svh - 54px);min-height:520px}
+ .first header .tel{display:none}
+ .logo svg{height:52px}
+ .photo{align-items:flex-end}.photo .in{padding-bottom:28px}
+ .photo::after{background:linear-gradient(180deg,rgba(28,10,18,.1) 0%,rgba(28,10,18,.55) 40%,rgba(28,10,18,.92) 100%)}
+ .photo .also{display:none}.photo>img{object-position:70% 50%}
+ .act{flex-direction:column;align-items:flex-start}
+}
+@media(max-height:640px){.photo .also{display:none}}
+
+
+#build{min-height:100vh;min-height:100svh;display:flex;align-items:center;padding:56px 0}
+#build .wrap{max-width:1500px;width:100%;padding:0 clamp(22px,5vw,80px)}
+#build h2{font-size:clamp(2.6rem,5vw,4.6rem)}
+#build .lead{font-size:clamp(1.2rem,1.6vw,1.5rem);margin:8px 0 28px;max-width:52ch}
+.cards{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px}
+.pc{grid-column:span 2;display:flex;flex-direction:column;background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 3px 0 rgba(28,10,18,.12)}
+.pc:nth-child(4),.pc:nth-child(5){grid-column:span 3}
+.pc .ph{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;background:#ecdcd2}
+.pc:nth-child(4) .ph,.pc:nth-child(5) .ph{aspect-ratio:16/8}
+.pc b{font:800 clamp(1.7rem,2.1vw,2.2rem)/1.08 "Roboto Slab",Georgia,serif;padding:18px 22px 0;margin-bottom:8px}
+.pc span{font-size:clamp(1.1rem,1.2vw,1.25rem);line-height:1.45;padding:0 22px 24px}
+@media(max-width:1000px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.pc,.pc:nth-child(4),.pc:nth-child(5){grid-column:span 1}.pc:nth-child(5){grid-column:1/-1}.pc:nth-child(4) .ph{aspect-ratio:16/10}}
+@media(max-width:620px){.cards{grid-template-columns:1fr}.pc:nth-child(5){grid-column:auto}.pc:nth-child(5) .ph{aspect-ratio:16/10}#build{min-height:0}}
+
+
+.record{background:var(--paper);border-top:8px solid var(--orange)}
+.entries{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:36px}
+.entry{background:#fff;border-radius:18px;padding:26px 26px 28px;border-left:8px solid var(--coral);box-shadow:0 3px 0 rgba(28,10,18,.08)}
+.entry .when{display:inline-block;background:var(--night);color:#fff;font-weight:700;font-size:1rem;border-radius:30px;padding:5px 14px;margin-bottom:14px}
+.entry h3{font-size:clamp(1.7rem,2.2vw,2.1rem);margin-bottom:10px}
+.entry p{font-size:1.15rem}
+.big{font:800 clamp(1.6rem,3.2vw,2.2rem)/1.15 "Roboto Slab",Georgia,serif;margin-top:34px;max-width:760px;color:var(--magenta)}
+@media(max-width:900px){.entries{grid-template-columns:1fr}}
+
+
+.band{position:relative;height:clamp(340px,62vh,640px);overflow:hidden;background:#3a1c28}
+.band img{width:100%;height:100%;object-fit:cover}
+.band p{position:absolute;left:0;right:0;bottom:0;padding:30px 22px;color:#fff;font:800 clamp(2rem,4.2vw,3.4rem)/1.08 "Roboto Slab",Georgia,serif;background:linear-gradient(0deg,rgba(28,10,18,.88),rgba(28,10,18,0))}
+.band p span{display:block;max-width:1140px;margin:0 auto}
+
+
+details{border-bottom:2px solid #e0cbbd}
+summary{cursor:pointer;font:700 1.5rem/1.25 "Roboto Slab",Georgia,serif;padding:20px 44px 20px 0;position:relative;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";position:absolute;right:6px;top:14px;font-size:2rem;color:var(--coral)}
+details[open] summary:after{content:"–"}
+details p{padding:0 0 22px;max-width:680px;font-size:1.15rem}
+.faq{display:grid;grid-template-columns:.7fr 1.3fr;gap:40px}
+@media(max-width:820px){.faq{grid-template-columns:1fr;gap:18px}}
+
+
+.contact{background:var(--night);color:#fff}
+.contact .wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:start}
+.contact .lead{color:#F3E2DA}
+.starter{margin-top:20px;background:rgba(255,255,255,.08);border-left:6px solid var(--orange);border-radius:8px;padding:16px 20px;font-size:1.15rem;font-style:italic}
+.contact .btn{margin-top:26px}
+.contact address{font-style:normal;border-left:8px solid var(--coral);padding-left:22px;font-size:1.15rem;line-height:1.7}
+.contact address strong{font:800 2rem/1.1 "Roboto Slab",Georgia,serif;display:block;margin-bottom:8px}
+@media(max-width:820px){.contact .wrap{grid-template-columns:1fr}}
+.callbar{display:none}
+@media(max-width:700px){
+ section{padding:56px 0}
+ .callbar{display:block;position:fixed;left:0;right:0;bottom:0;z-index:9;background:var(--coral);color:#fff;text-align:center;text-decoration:none;font:800 1.25rem "Roboto Slab",Georgia,serif;padding:13px}
+ body{padding-bottom:54px}
+}
+
+
+.offer{background:linear-gradient(160deg,#004BA0,#00234d);color:#fff;text-align:left;padding:clamp(48px,8vh,80px) 22px;border-top:6px solid #AF1E2D}
+.offer .ow{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.offer .shield{width:clamp(110px,14vw,170px);height:auto;filter:drop-shadow(0 8px 18px rgba(0,0,0,.4))}
+.offer p{margin-left:0;margin-right:0;max-width:none}
+.offer .by{font:600 1rem "Be Vietnam Pro","Source Sans 3",sans-serif;color:#ffc72c;margin-bottom:6px}
+.offer h2{font:800 clamp(2.4rem,5vw,3.8rem)/1 "Be Vietnam Pro","Source Sans 3",sans-serif;text-transform:none;letter-spacing:-.02em}
+.offer .deal{font-size:clamp(1.2rem,2vw,1.5rem);margin:14px 0;max-width:none}
+.offer .deal s{opacity:.65;margin-right:6px}
+.offer .deal strong{font:800 clamp(2rem,4vw,2.8rem)/1 "Be Vietnam Pro",sans-serif;color:#ffc72c;vertical-align:middle}
+.offer ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px 10px;margin:0 0 16px;padding:0}
+.offer li{background:rgba(255,255,255,.12);border-radius:30px;padding:6px 14px;font-weight:600;font-size:1rem}
+.offer .card{font-size:1.05rem;margin:0 0 22px;max-width:none}
+.offer .oa{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px}
+.obtn{background:#AF1E2D;color:#fff;text-decoration:none;font:800 1.3rem/1 "Be Vietnam Pro",sans-serif;padding:18px 30px;border-radius:40px;box-shadow:0 5px 0 #6e1019}
+.obtn:hover{background:#BF313F}
+.obtn2{background:transparent;color:#fff;text-decoration:none;font:800 1.3rem/1 "Be Vietnam Pro",sans-serif;padding:16px 28px;border:2px solid #fff;border-radius:40px;box-shadow:0 5px 0 rgba(0,0,0,.28)}
+.obtn2:hover{background:rgba(255,255,255,.14)}
+@media(max-width:560px){.offer .oa .obtn,.offer .oa .obtn2{flex:1 1 100%;text-align:center}}
+.offer .oa span{color:#c9d4ee;font-size:.98rem}
+@media(max-width:620px){.offer .ow{grid-template-columns:1fr;justify-items:start}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<!-- SAMPLE DESIGN: every name, number and line on this page is invented. Not a real business. -->
+<body>
+<main>
+<div class="first">
+<div class="preview">Sample design by Highway 19 Media. The business shown is made up, not a real company.</div>
+<header><div class="wrap">
+ <a class="logo" href="#" aria-label="Heron Landing Pools and Spas, top of page"><svg viewBox="0 0 440 100" role="img" aria-label="Heron Landing Pools and Spas">
+<g font-family="Roboto Slab" font-weight="900" fill="#060606"><text x="4" y="46" font-size="44" letter-spacing="1">HERON LANDING</text><text x="6" y="88" font-size="34" letter-spacing="3" style="fill:#D4493F">POOLS &amp; SPAS</text></g>
+</svg></a>
+ <nav aria-label="Sections"><a href="#build">What we build</a><a href="#record">Planning</a><a href="#faq">Questions</a><a href="#contact">Contact</a></nav>
+ <a class="tel" href="tel:+13525550142">(352) 555-0142</a>
+</div></header>
+<div class="photo">
+ <img src="img/ai/hero-pool.webp" alt="A screened in-ground pool behind a Spring Hill home at sunset">
+ <div class="in">
+  <div class="kicker">Spring Hill, FL · Sample design</div>
+  <h1>In-ground pools and spas <em>for your backyard</em></h1>
+  <p class="sub">Designed and built by a local pool crew.</p>
+  <p class="also">Picture the walk from your back door to the water. We plan the pool, the spa and the space around it with you.</p>
+  <div class="badges"><span>Free design visit</span><span>Pool, deck and screen planned together</span></div>
+  <div class="act"><a class="btn" href="tel:+13525550142">Call (352) 555-0142</a></div>
+ </div>
+</div>
+</div>
+
+<section id="build"><div class="wrap">
+ <h2>What can we build for you?</h2>
+ <p class="lead">Start with how you want to use the water, then think about the room around it.</p>
+ <div class="cards">
+  <div class="pc"><img class="ph" src="img/ai/pool-build.webp" alt="A new pool shell with steel rebar in a Florida backyard" loading="lazy"><b>A new in-ground pool</b><span>Shaped for your yard and built from the ground up. A long stretch for laps, or a place to cool off after work.</span></div>
+  <div class="pc"><img class="ph" src="img/ai/pool-spa.webp" alt="A spa spilling into a pool at dusk" loading="lazy"><b>A pool and spa together</b><span>Want to swim and to soak? Plan a spa right beside the pool.</span></div>
+  <div class="pc"><img class="ph" src="img/ai/paver-deck.webp" alt="Lounge chairs on a paver deck beside a pool" loading="lazy"><b>Room on the deck</b><span>Chairs, a table and a path around the edge. Plan the deck with the pool, not after it.</span></div>
+  <div class="pc"><img class="ph" src="img/ai/screen-enclosure.webp" alt="Inside a screened pool enclosure looking out at a lawn" loading="lazy"><b>Under a screen enclosure</b><span>Keep the bugs out and the shade in. Decide what goes inside the screen: just the pool, or the table too.</span></div>
+  <div class="pc"><img class="ph" src="img/ai/heat-pump.webp" alt="A pool heat pump and filter on a concrete pad beside a house" loading="lazy"><b>Warmer water</b><span>Enjoy the pool in cooler months with a heat pump. Ask which kind of heat suits the way you swim.</span></div>
+ </div>
+</div></section>
+
+<section class="record" id="record"><div class="wrap">
+ <h2>How a pool plan starts</h2>
+ <p class="lead">Three simple steps before anything is dug.</p>
+ <div class="entries">
+  <div class="entry"><span class="when">Step 1</span><h3>Walk the yard</h3><p>We look at the space, the sun and the view from your back door.</p></div>
+  <div class="entry"><span class="when">Step 2</span><h3>Draw the plan</h3><p>The pool, spa, deck and screen go on one drawing, so you see it all together.</p></div>
+  <div class="entry"><span class="when">Step 3</span><h3>Agree the price</h3><p>You get the work listed line by line, so you know what is included.</p></div>
+ </div>
+ <p class="big">A good pool plan includes the deck and the screen from the first conversation.</p>
+</div></section>
+
+<div class="band"><img src="img/ai/pool-dusk.webp" alt="A lit backyard pool at dusk with palm trees against a sunset sky" loading="lazy"><p><span>Your backyard pool,<br>built by a Spring Hill crew.</span></p></div>
+
+<section id="faq"><div class="wrap faq">
+ <div><h2>Good questions</h2><p class="fine">Questions to ask before you get a pool quote.</p></div>
+ <div>
+  <details open><summary>Can I add a spa and a paver deck?</summary><p>Yes. Tell us about your yard and we'll talk through what fits.</p></details>
+  <details><summary>Does the pool quote include the screen enclosure?</summary><p>Ask for the pool, the deck and the screen work to be listed separately, so you can see what's included.</p></details>
+  <details><summary>How much does a pool cost?</summary><p>Every yard is different. Call with your town, the rough size you have in mind and any extras you want priced.</p></details>
+  <details><summary>Gas heater or heat pump?</summary><p>Both are options. Ask which suits the way you use your pool.</p></details>
+  <details><summary>Do you build in my area?</summary><p>This sample is set in Spring Hill. A real page would list the towns you serve.</p></details>
+ </div>
+</div></section>
+
+<section class="contact" id="contact"><div class="wrap">
+ <div>
+  <h2>Tell us about your backyard.</h2>
+  <p class="lead">A few words help us help you:</p>
+  <p class="starter">"I'm in ____ and I'm interested in ____. I'd like to leave room for ____."</p>
+  <a class="btn" href="tel:+13525550142">Call (352) 555-0142</a>
+ </div>
+ <address>
+  <strong>Heron Landing Pools &amp; Spas</strong>
+  Spring Hill, FL<br>
+  <a href="tel:+13525550142">(352) 555-0142</a><br>
+  Sample design, invented business
+ </address>
+</div></section>
+<section class="offer" id="offer"><div class="ow">
+ <img class="shield" src="../../assets/brand/shield.png" alt="Highway 19 Media" width="150" height="150">
+ <div class="ot">
+  <p class="by">A page by Highway 19 Media · Spring Hill, FL</p>
+  <h2>Want a page like this for your business?</h2>
+  <p class="deal">This is a sample design for an invented business. Yours is built around your own photos, services and hours. New Year price: <strong>$699</strong></p>
+  <div class="oa"><a class="obtn" href="/landing-page/">See the New Year deal</a></div>
+ </div>
+</div></section>
+</main>
+
+</body>
+</html>
